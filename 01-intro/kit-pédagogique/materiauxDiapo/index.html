@@ -9,7 +9,7 @@
 <script src="assets/js/script.js" async></script>
   </head>
 <body>
- <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+ <!--<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container-fluid">
             <a class="navbar-brand" href="#">
             <img src="assets/img/logo.jpg" alt="logo Ponant" width="60" title="logo">
@@ -42,28 +42,57 @@
                 </ul>
             </div>
         </div>
-    </nav>
+    </nav> -->
 
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Voyage Volcans Asie</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Voyage Baie de Somme</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Voyage en Baie de Somme
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Le phare du Hourdel</a></li>
+            <li><a class="dropdown-item" href="#">Les phoques et veaux marins du Hourdel</a></li>
+            <li><a class="dropdown-item" href="#">L'Avocette de la vasière</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
 <main id="diapo">
-<div id="carouselExampleCaptions" class="carousel slide">
+<div id="diaporama" class="carousel slide">
    <div class="carousel-indicators">
-    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
-    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    <!--<button type="button" data-bs-target="#diaporama" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#diaporama" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#diaporama" data-bs-slide-to="2" aria-label="Slide 3"></button>-->
+
   </div>
    <div class="carousel-inner">
-    <div class="carousel-item active">
-      <img src="assets/img/1.jpg" class="d-block w-100" alt="l'île de Lombok">
-      <div class="carousel-caption d-none d-md-block">
-        <h5>L'Ile de Lombok vue depuis l'île de Trawangan (Iles Gili)</h5>
-        <p>L'île de Lombok vue depuis l'île de Trawangan (Iles Gili) volcan indonésie</p>
-      </div>
+   
+    
   </div>
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+  <button class="carousel-control-prev" type="button" data-bs-target="#diaporama" data-bs-slide="prev">
     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
     <span class="visually-hidden">Previous</span>
   </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+  <button class="carousel-control-next" type="button" data-bs-target="#diaporama" data-bs-slide="next">
     <span class="carousel-control-next-icon" aria-hidden="true"></span>
     <span class="visually-hidden">Next</span>
   </button>

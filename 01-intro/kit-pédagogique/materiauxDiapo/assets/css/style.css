@@ -2,9 +2,14 @@
     box-sizing: border-box;
 }
 
-body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
+#diaporama {
+    width: 50%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+nav {
+    width: 50%;
+    margin-left: auto;
+    margin-right: auto;
 }
