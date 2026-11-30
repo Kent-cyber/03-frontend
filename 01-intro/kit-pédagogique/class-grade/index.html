@@ -11,6 +11,25 @@
     <main>
         <h1>Résultat de l'évaluation</h1>
 
+        <form action="" id="form">
+            <h2>Ajouter une note</h2>
+
+            <div>
+                <label for="name">Nom Prénom :</label>
+                <input type="text" name="name" id="name">
+            </div>
+            
+            <div>
+                <label for="note">Note :</label>
+                <input type="number" name="note" id="note" min="0" max="20" step="1">
+            </div>
+
+            <div>
+                <button type="submit">Ajouter</button>
+            </div>
+            
+        </form>
+
         <table id="myTable"></table>
 
         <ul id="myList"></ul>
