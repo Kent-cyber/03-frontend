@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vuejs - Introduction</title>
+    <script src="./js/script.js" type="module"></script>
+</head>
+<body id="app">
+    <h1>Compteur de clics</h1>
+    <button @click="number++">Ajouter 1</button>
+    <p>Vous avez cliqué : {{ number }} fois</p>
+
+    <hr>
+
+    <h1>Changer la taille du texte</h1>
+    <button @click="increaseSize">Augmenter la taille du texte</button>
+    <button @click="decreaseSize">Diminuer la taille du texte</button>
+    <span>Taille actuelle : {{ size }} px</span>
+    <p v-bind:style="{ 'font-size': size + 'px' }">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Distinctio sequi labore deserunt quisquam sed optio, tempore consequuntur ullam blanditiis mollitia cum harum voluptatibus dolor molestiae doloremque, libero illum eum molestias!</p>
+
+    <hr>
+
+    <h1>Saisissez un prénom et un nom</h1>
+    <label for="firstname">Prénom :</label>
+    <input type="text" v-model="firstname">
+    <label for="lastname">Nom :</label>
+    <input type="text" v-model="lastname">
+    <p>{{ firstname }} {{ lastname }}</p>
+
+    <hr>
+
+    <h1>Liste des villes de la région Rhône-Alpes</h1>
+    <table>
+        <tr v-for="city in cities"><td>{{ city }}</td></tr>
+    </table>
+</body>
+</html>
