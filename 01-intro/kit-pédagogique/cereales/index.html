@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Céréales</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script src="./assets/js/script.js" type="module"></script>
+</head>
+<body id="app">
+    <header>
+        <h1>Cereals</h1>
+        <fieldset>
+            <legend>Rechercher</legend>
+            <input class="searching" type="text" v-model="search" placeholder="Nom du céréale">
+        </fieldset>
+        <fieldset>
+            <legend>Filtrer</legend>
+            <fieldset>
+                <legend>Nutriscore</legend>
+                
+                <label for="nutriscore1">A</label>
+                <input type="checkbox" id="nutriscore1" name="nutriscore1" value="A" v-model="selectedNutriscore">
+                
+                <label for="nutriscore2">B</label>
+                <input type="checkbox" id="nutriscore2" name="nutriscore2" value="B" v-model="selectedNutriscore">
+                
+                <label for="nutriscore3">C</label>
+                <input type="checkbox" id="nutriscore3" name="nutriscore3" value="C" v-model="selectedNutriscore">
+                
+                <label for="nutriscore4">D</label>
+                <input type="checkbox" id="nutriscore4" name="nutriscore4" value="D" v-model="selectedNutriscore">
+                
+                <label for="nutriscore5">E</label>
+                <input type="checkbox" id="nutriscore5" name="nutriscore5" value="E" v-model="selectedNutriscore">
+                
+            </fieldset>
+            <fieldset>
+                <legend>Catégorie</legend>
+                <select name="categories" id="categories" v-model="selectedCategory">
+                    <option value="tous">Tous</option>
+                    <option value="sans sucre">Sans sucre</option>
+                    <option value="pauvre en sel">Pauvre en sel</option>
+                    <option value="boost">Boost</option>
+                </select>
+            </fieldset>
+        </fieldset>
+    </header>
+
+    <main>
+        <table>
+            <thead>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>Calories</th>
+                <th>Proteïnes</th>
+                <th>Sel</th>
+                <th>Fibres</th>
+                <th>Glucides</th>
+                <th>Sucre</th>
+                <th>Potassium</th>
+                <th>Vitamines</th>
+                <th>évaluation</th>
+                <th>NS</th>
+                <th>DEL</th>
+            </thead>
+            <tbody>
+                <tr v-for="cereal in filteredCereals" :key="cereal.id">
+                    <td class="id">{{ cereal.id }}</td>
+                    <td>{{ cereal.name }}</td>
+                    <td>{{ cereal.calories }}</td>
+                    <td>{{ cereal.protein }}</td>
+                    <td>{{ cereal.sodium }}</td>
+                    <td>{{ cereal.fiber }}</td>
+                    <td>{{ cereal.carbo }}</td>
+                    <td>{{ cereal.sugars }}</td>
+                    <td>{{ cereal.potass }}</td>
+                    <td>{{ cereal.vitamins }}</td>
+                    <td>{{ cereal.rating }}</td>
+                    <td :class="'nutriscore-' + getNutriscore(cereal.rating)">
+                        {{ getNutriscore(cereal.rating) }}
+                    </td>
+                    <td class="cellDel"><button @click="removeCereal(cereal.id)" class="delete">❌</button></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td></td>
+                    <td>{{ cerealsCount }} éléments</td>
+                    <td colspan="11">Moyenne calories : {{ averageCalories }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </main>
+</body>
+</html>

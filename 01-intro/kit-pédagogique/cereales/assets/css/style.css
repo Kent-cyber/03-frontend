@@ -1,0 +1,113 @@
+:root {
+    --white: white;
+    --yellow: yellow;
+    --yellowgreen: yellowgreen;
+    --nsA: darkgreen;
+    --nsB: #009900CC;
+    --nsC: #CCCC00CC;
+    --nsD: #CC6600CC;
+    --nsE: #CC0000CC;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111;
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.searching {
+    border: none;
+    background-color: #333;
+    font-size: large;
+    color: var(--white);
+    padding: 15px 0;
+}
+
+main {
+    margin-top: 25px;
+}
+
+h1 {
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--yellowgreen);
+}
+
+fieldset {
+    background-color: #333;
+}
+
+table {
+    width: 75%;
+    margin-left: auto;
+    margin-right: auto;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+}
+
+th {
+    text-align: left;
+    text-transform: uppercase;
+    background-color: #444;
+    color: var(--yellowgreen);
+}
+
+td {
+    text-align: center;
+}
+
+.id {
+    background-color: #333;
+    color: var(--yellow);
+}
+
+tr:hover {
+    background-color: #664;
+}
+
+.nutriscore-A {
+    background-color: var(--nsA);
+}
+
+.nutriscore-B {
+    background-color: var(--nsB);
+}
+
+.nutriscore-C {
+    background-color: var(--nsC);
+}
+
+.nutriscore-D {
+    background-color: var(--nsD);
+}
+
+.nutriscore-E {
+    background-color: var(--nsE);
+}
+
+.cellDel {
+    background-color: #333;
+}
+
+.delete {
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    font-size: 16px;
+}
+
+.delete:hover {
+    transform: scale(1.2);
+}
