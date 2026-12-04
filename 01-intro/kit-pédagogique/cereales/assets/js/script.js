@@ -1,29 +1,20 @@
 import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
 
+const storage = 'cereals_backup';
+
 const app = {
     data() {
         return {
             cereals: [],
             search: '',
             selectedNutriscore: [],
-            selectedCategory: 'tous'
+            selectedCategory: 'tous',
+            registeredCereals: []
         }
     },
 
     async mounted() {
-        try {
-            const response = await fetch('./assets/js/cereals.json');
-
-            if (!response.ok) {
-                throw new Error('Erreur du chargement du JSON');
-            }
-
-            const json = await response.json();
-
-            this.cereals = json.data;
-        } catch (error) {
-            console.error('Erreur : ', error);
-        }
+        await this.loadData();
     },
 
     computed: {
@@ -74,6 +65,81 @@ const app = {
 
     // Les évènements
     methods: {
+        async loadData() { // Charger les données sauvegardé
+            const savedData = localStorage.getItem(storage); // vérifie si une sauvegarde existe
+
+            if (savedData) {
+                const confirmation = confirm('Une sauvegarde existe en ce moment, voulez-vous la charger ?');
+
+                if (confirmation) {
+                    try {
+                        this.registeredCereals = JSON.parse(savedData);
+                        this.cereals = [...this.registeredCereals];
+                        return;
+                    } catch (error) {
+                        console.error('Erreur de la lecture de la sauvegarde', error);
+                        alert('La sauvegarde est invalide !')
+                    }
+                } 
+            }
+            await this.fetchData();
+        },
+
+        async fetchData() {
+            try {
+                // Récupération du fichier JSON
+                const response = await fetch('./assets/js/cereals.json');
+
+                if (!response.ok) {
+                    throw new Error('Erreur du chargement du JSON');
+                }
+
+                const json = await response.json();
+
+                this.cereals = json.data;
+            } catch (error) {
+                console.error('Erreur : ', error);
+            }
+        },
+
+        async saveData() {
+            const savedData = localStorage.getItem(storage); // vérifie si une sauvegarde existe
+
+            if (savedData) {
+                const confirmation = confirm('Une sauvegarde existe déjà, voulez-vous la remplacer ?');
+
+                if (!confirmation) return;
+            }
+            try {
+                localStorage.setItem(storage, JSON.stringify(this.cereals));
+
+                this.registeredCereals = JSON.parse(localStorage.getItem(storage));
+
+                alert('Sauvegarde efféctuée avec succès !');
+            } catch (error) {
+                console.error('Erreur de sauvegarde', error);
+
+                alert('Impossible de sauvegarder les données');
+            }
+        },
+
+        async resetData() { // Réinitialisation
+            const confirmation = confirm('Voulez-vous vraiment réinitialiser ?' + 'La sauvegarde sera supprimée');
+
+            if (!confirmation) return;
+
+            localStorage.removeItem(storage);
+
+            this.search = '';
+            this.selectedNutriscore = [];
+            this.selectedCategory = 'tous';
+            this.registeredCereals = [];
+
+            await this.fetchData();
+
+            alert('Les données ont été réinitialiser');
+        },
+        
         removeCereal(id) {
             this.cereals = this.cereals.filter(cereal => cereal.id !== id);
         },
