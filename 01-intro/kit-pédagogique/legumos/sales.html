@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventes</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script src="./assets/js/script.js" type="module"></script>
+</head>
+<body id="app">
+    <header class="header">
+        <img src="./assets/img/legumos.jpg" alt="images de légumes">
+    </header>
+    <nav class="menu">
+        <ul>
+            <li><a href="sales.html">Ventes</a></li>
+            <li><a href="formsale.html">Nouvelle vente</a></li>
+            <li><a href="index.html">Légumes</a></li>
+            <li><a href="formlegumos.html">Nouveau légume</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>Liste des ventes</h1>
+        <section class="sales">
+            <article class="sales__article" v-for="sales in legumosSales">
+                <h2><span>{{ sales.Name }}</span><br><span>({{ sales.SaleWeight }} kgs)</span></h2>
+                <p>{{ sales.SaleDate }}</p>
+            </article>
+        </section>
+    </main>
+    
+</body>
+</html>

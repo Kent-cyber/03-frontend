@@ -47,6 +47,10 @@ fieldset {
     background-color: #333;
 }
 
+.filtre {
+    display: flex;
+}
+
 table {
     width: 75%;
     margin-left: auto;
@@ -117,6 +121,7 @@ tr:hover {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
+    justify-content: center;
     margin: 20px;
 }
 
