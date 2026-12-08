@@ -24,6 +24,7 @@
 
         <table>
             <thead>
+                <th>Id</th>
                 <th>Nom</th>
                 <th>Variété</th>
                 <th>Couleur</th>
@@ -33,6 +34,7 @@
             </thead>
             <tbody>
                 <tr v-for="legume in legumos">
+                    <td>{{ legume.Id }}</td>
                     <td>{{ legume.Name }}</td>
                     <td>{{ legume.Variety }}</td>
                     <td>{{ legume.PrimaryColor }}</td>
@@ -41,6 +43,12 @@
                 </tr>
             </tbody>
         </table>
+
+        <section>
+            <h2>Gestion des données</h2>
+
+            <button @click="clearData">Vider les données sauvegardées</button>
+        </section>
     </main>
 </body>
 </html>

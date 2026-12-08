@@ -7,7 +7,7 @@ body {
     margin: 0;
 }
 
-h1 {
+h1, h2 {
     margin-left: 20px;
 }
 
@@ -73,4 +73,39 @@ tbody {
     background-color: green;
     color: white;
     width: 300px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 75%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.form__row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.form__row input {
+    width: 50%;
+}
+
+button {
+    margin-top: 2rem;
+    background-color: yellowgreen;
+    border: none;
+    color: white;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    padding: 1rem;
+    border-radius: 0.7rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
 }

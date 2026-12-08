@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ajout légume</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script src="./assets/js/script.js" type="module"></script>
 </head>
 <body id="app">
     <header class="header">
@@ -17,5 +19,36 @@
             <li><a href="formlegumos.html">Nouveau légume</a></li>
         </ul>
     </nav>
+    <main>
+        <h1>Ajouter un nouveau légume</h1>
+        <form class="form" @submit="addLegumo">
+            <div class="form__row">
+                <label>Nom du légume</label>
+                <input type="text" v-model="newLegumo.Name" required>
+            </div>
+            <div class="form__row">
+                <label>Variété</label>
+                <input type="text" v-model="newLegumo.Variety" required>
+            </div>
+            <div class="form__row">
+                <label>Couleur</label>
+                <input type="text" v-model="newLegumo.PrimaryColor" required>
+            </div>
+            <div class="form__row">
+                <label>Durée de conservation</label>
+                <input type="number" v-model="newLegumo.LifeTime" min="0" required>
+            </div>
+            <div class="form__row">
+                <label>Frais</label>
+                <select v-model="newLegumo.Fresh">
+                    <option :value="1">Oui</option>
+                    <option :value="0">Non</option>
+                </select>
+            </div>
+            <div>
+                <button type="submit">Ajouter le légume</button>
+            </div>
+        </form>
+    </main>
 </body>
 </html>

@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ajout vente</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script src="./assets/js/script.js" type="module"></script>
 </head>
 <body id="app">
     <header class="header">
@@ -18,8 +20,34 @@
         </ul>
     </nav>
     <main>
-        <form action="">
-            
+        <h1>Ajouter une nouvelle vente</h1>
+        <form class="form" @submit="addSale">
+            <div class="form__row">
+                <label>Légume</label>
+                <select v-model="newSale.VegetableId" required>
+                    <option :value="null" disabled>Choisir un légume</option>
+                    <option v-for="legumo in legumos" :key="legumo.Id" :value="legumo.Id">{{ legumo.Name }} - {{ legumo.Variety }}</option>
+                </select>
+            </div>
+            <div class="form__row">
+                <label>Date de vente</label>
+                <input type="date" v-model="newSale.SaleDate" required>
+            </div>
+            <div class="form__row">
+                <label>Poids vendu (kg)</label>
+                <input type="number" v-model="newSale.SaleWeight" step="0.1" min="0">
+            </div>
+            <div class="form__row">
+                <label>Prix à l'unité</label>
+                <input type="number" v-model="newSale.SaleUnitPrice" step="0.1" min="0">
+            </div>
+            <div class="form__row">
+                <label>Vente Active</label>
+                <select v-model="newSale.SaleActive">
+                    <option :value="1">Oui</option>
+                    <option :value="0">Non</option>
+                </select>
+            </div>
         </form>
     </main>
 </body>

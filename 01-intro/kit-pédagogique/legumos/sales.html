@@ -22,7 +22,7 @@
     <main>
         <h1>Liste des ventes</h1>
         <section class="sales">
-            <article class="sales__article" v-for="sales in legumosSales">
+            <article class="sales__article" v-for="sales in displayedSales">
                 <h2><span>{{ sales.Name }}</span><br><span>({{ sales.SaleWeight }} kgs)</span></h2>
                 <p>{{ sales.SaleDate }}</p>
             </article>
