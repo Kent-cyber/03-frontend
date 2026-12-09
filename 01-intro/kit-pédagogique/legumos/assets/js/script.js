@@ -10,7 +10,7 @@ const app = {
                 Variety: '',
                 PrimaryColor: '',
                 LifeTime: 0,
-                Fresh: 1,
+                Fresh: 0,
                 Price: 0
             },
             newSale: {
@@ -39,7 +39,7 @@ const app = {
                 const response = await fetch('./assets/json/legumos.json');
                 const response2 = await fetch('./assets/json/legumos-sales.json');
 
-                if (!response.ok) {
+                if (!response.ok || !response2.ok) {
                     throw new Error('Erreur du chargement du JSON');
                 }
 
@@ -98,7 +98,28 @@ const app = {
         },
 
         addSale() {
+            const newId = Math.max(0, ...this.legumosSales.map(s => Number(s.SaleId) || 0)) + 1;
 
+            const sale = {
+                SaleId: newId,
+                ...this.newSale
+            }
+
+            this.legumosSales.push(sale);
+
+            const saveData = JSON.parse(localStorage.getItem('legumosSales')) || [];
+
+            saveData.push(sale);
+
+            localStorage.setItem('legumosSales', JSON.stringify(saveData));
+
+            this.newSale = {
+                SaleDate: '',
+                SaleWeight: 0,
+                SaleUnitPrice: 0,
+                SaleActive: 1,
+                VegetableId: 0
+            }
         },
 
         clearData() {

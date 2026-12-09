@@ -4,10 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Population Française</title>
-    <link rel="stylesheet" href="">
-    <script></script>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="./assets/js/script.js" type="module"></script>
 </head>
 <body>
-    <h1>Population Française</h1>
+    <main id="app">
+        <h1>Population Française</h1>
+        <p>Sélectionnez une période:</p>
+        <button>1950 - 2000</button>
+        <button>2012 - 2022</button>
+        <h2>Population</h2>
+        <div style="width: 1200px;">
+            <canvas ref="population"></canvas>
+        </div>
+        <h2>Naissances</h2>
+        <div style="width: 1200px;">
+            <canvas ref="naissances"></canvas>
+        </div>
+    </main>
 </body>
 </html>
